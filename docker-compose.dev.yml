@@ -1,0 +1,59 @@
+# Development overrides: hot reload for Django and Vite, source mounted from the host.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+#   UI with HMR: http://localhost:5173   API: http://localhost:8000/api/docs/
+
+services:
+  backend:
+    build:
+      context: ./backend
+      target: dev
+    image: coursecore-backend:dev
+    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"]
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.local
+      DJANGO_DEBUG: "true"
+      DJANGO_ALLOWED_HOSTS: "*"
+      LOG_FORMAT: console
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+
+  worker:
+    image: coursecore-backend:dev
+    build:
+      context: ./backend
+      target: dev
+    command: ["celery", "-A", "config", "worker", "--loglevel=info"]
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.local
+      LOG_FORMAT: console
+    volumes:
+      - ./backend:/app
+
+  beat:
+    image: coursecore-backend:dev
+    build:
+      context: ./backend
+      target: dev
+    command: ["celery", "-A", "config", "beat", "--loglevel=info", "--schedule=/tmp/celerybeat-schedule"]
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.local
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    image: node:22-alpine
+    build: !reset null
+    working_dir: /app
+    command: ["sh", "-c", "npm ci --no-audit --no-fund && npm run dev -- --host 0.0.0.0"]
+    environment:
+      VITE_API_PROXY: http://backend:8000
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    ports:
+      - "5173:5173"
+
+volumes:
+  frontend_node_modules:
