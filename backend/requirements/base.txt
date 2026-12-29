@@ -1,0 +1,26 @@
+# --- Web framework -----------------------------------------------------------
+Django==5.2.20
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+drf-spectacular==0.30.0
+django-filter==26.2
+django-cors-headers==4.9.0
+django-environ==0.14.0
+django-prometheus==2.5.0
+whitenoise==6.12.0
+
+# --- Database / cache / queue -------------------------------------------------
+psycopg[binary]==3.3.11
+redis==8.2.1
+celery==5.7.0
+
+# --- AI / agents ----------------------------------------------------------------
+langgraph==1.3.6
+langchain-core==1.9.8
+langchain-openai==1.8.11
+langchain-anthropic==1.9.3
+pydantic==2.14.4
+
+# --- Runtime ------------------------------------------------------------------
+gunicorn==27.0.1
+python-json-logger==4.2.0
