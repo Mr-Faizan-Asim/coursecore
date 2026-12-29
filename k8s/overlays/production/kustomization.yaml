@@ -1,0 +1,36 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: coursecore
+resources:
+  - ../../base
+# Secrets come from a local, git-ignored file:  cp secrets.env.example secrets.env
+secretGenerator:
+  - name: coursecore-secrets
+    envs:
+      - secrets.env
+generatorOptions:
+  disableNameSuffixHash: false
+images:
+  - name: coursecore-backend
+    newName: ghcr.io/OWNER/coursecore-backend
+    newTag: latest
+  - name: coursecore-frontend
+    newName: ghcr.io/OWNER/coursecore-frontend
+    newTag: latest
+patches:
+  - target: {kind: Ingress, name: coursecore}
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: coursecore.example.com
+      - op: replace
+        path: /spec/tls/0/hosts/0
+        value: coursecore.example.com
+  - target: {kind: ConfigMap, name: coursecore-config}
+    patch: |-
+      - op: replace
+        path: /data/DJANGO_ALLOWED_HOSTS
+        value: "coursecore.example.com,coursecore-backend,localhost,127.0.0.1"
+      - op: replace
+        path: /data/DJANGO_CSRF_TRUSTED_ORIGINS
+        value: "https://coursecore.example.com"

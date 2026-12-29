@@ -1,0 +1,41 @@
+# Only the API, worker and scheduler may reach PostgreSQL and Redis,
+# and only the web tier may reach the API.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: coursecore-data-access
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: In
+        values: [coursecore-postgres, coursecore-redis]
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              coursecore.io/data-access: "true"
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: coursecore-backend
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: coursecore-backend
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: coursecore-frontend
+      ports:
+        - port: 8000
+    - from:   # Prometheus in any namespace labelled for monitoring
+        - namespaceSelector:
+            matchLabels:
+              coursecore.io/monitoring: "true"
+      ports:
+        - port: 8000
