@@ -1,0 +1,5 @@
+# Package version pinning for apt/apk is intentionally left to the base image's
+# security updates; Dependabot keeps base images current.
+ignored:
+  - DL3008
+  - DL3018

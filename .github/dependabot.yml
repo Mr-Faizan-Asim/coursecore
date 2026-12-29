@@ -1,0 +1,27 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /backend
+    schedule: {interval: weekly}
+    groups:
+      langchain:
+        patterns: ["langchain*", "langgraph*"]
+      django:
+        patterns: ["django*", "djangorestframework*", "drf-*"]
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: {interval: weekly}
+    groups:
+      react:
+        patterns: ["react*", "@types/react*"]
+      tooling:
+        patterns: ["eslint*", "typescript*", "vite*", "vitest*", "@vitejs/*", "tailwindcss", "@tailwindcss/*"]
+  - package-ecosystem: docker
+    directory: /backend
+    schedule: {interval: weekly}
+  - package-ecosystem: docker
+    directory: /frontend
+    schedule: {interval: weekly}
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly}
