@@ -12,10 +12,10 @@ generatorOptions:
   disableNameSuffixHash: false
 images:
   - name: coursecore-backend
-    newName: ghcr.io/OWNER/coursecore-backend
+    newName: ghcr.io/mr-faizan-asim/coursecore-backend
     newTag: latest
   - name: coursecore-frontend
-    newName: ghcr.io/OWNER/coursecore-frontend
+    newName: ghcr.io/mr-faizan-asim/coursecore-frontend
     newTag: latest
 patches:
   - target: {kind: Ingress, name: coursecore}
