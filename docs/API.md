@@ -59,6 +59,24 @@ Interactive documentation is generated from the code: **Swagger UI** at `/api/do
 | POST | `/api/quizzes/{id}/attempt/` | learner | `{answers: [int]}`, returns score and per-question review |
 | GET | `/api/quizzes/{id}/attempts/` | own or staff | |
 
+### Certificates
+Issued automatically when a learner completes every lesson. Run `python manage.py issue_certificates` once after upgrading to cover courses finished earlier.
+
+| Method | Path | Who | Notes |
+|---|---|---|---|
+| GET | `/api/certificates/`, `/api/certificates/{code}/` | own or staff | `?mine=true&course=` |
+| POST | `/api/certificates/{code}/revoke/` | staff | `{reason}`; a revoked certificate is never reissued |
+| GET | `/api/certificates/verify/{code}/` | public | name, course, date and validity; no email or revocation reason |
+
+### Discussions
+| Method | Path | Who | Notes |
+|---|---|---|---|
+| GET/POST | `/api/discussions/` | enrolled or staff | `?course=&lesson=&answered=true\|false&search=`; post `{course, lesson?, title, body}` |
+| GET/PATCH/DELETE | `/api/discussions/{id}/` | enrolled or staff | detail includes replies; the author edits text, staff set `pinned` and `locked`, either can delete |
+| POST | `/api/discussions/{id}/replies/` | enrolled or staff | `{body}`; only staff can reply when locked |
+| PATCH/DELETE | `/api/discussion-replies/{id}/` | author (delete: also staff) | |
+| POST | `/api/discussion-replies/{id}/accept/`, `/unaccept/` | person who asked or staff | one accepted answer per discussion |
+
 ### Notifications and analytics
 | Method | Path | Notes |
 |---|---|---|

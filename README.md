@@ -13,8 +13,8 @@ Instructors build courses (by hand or from an AI-drafted outline), run assignmen
 
 | Role | What they can do |
 |---|---|
-| **Learner** | Browse the catalogue, enroll, read lessons, mark them complete (progress is tracked per lesson), hand in assignments, take quizzes with instant feedback, ask the AI tutor, get notified about announcements, grades and deadlines |
-| **Instructor** | Create and publish courses, organise modules and lessons (Markdown), co-teach, post announcements, create assignments with grading criteria, grade with AI suggestions, generate quizzes from lessons, draft whole course outlines with AI, see per-course analytics and rosters |
+| **Learner** | Browse the catalogue, enroll, read lessons, mark them complete (progress is tracked per lesson), hand in assignments, take quizzes with instant feedback, ask the AI tutor, discuss lessons with classmates, earn a shareable certificate for each finished course, get notified about announcements, grades and deadlines |
+| **Instructor** | Create and publish courses, organise modules and lessons (Markdown), co-teach, post announcements, create assignments with grading criteria, grade with AI suggestions, generate quizzes from lessons, draft whole course outlines with AI, moderate discussions, revoke certificates, see per-course analytics and rosters |
 | **Administrator** | Everything above, plus platform analytics and people management (roles, deactivation) |
 
 **AI agents (LangGraph):**
@@ -88,6 +88,8 @@ coursecore/
 │   │   ├── accounts/         email-based user model, roles, JWT auth, admin user management
 │   │   ├── courses/          categories, courses, modules, lessons, enrollments, progress, announcements
 │   │   ├── assessments/      assignments, submissions, grading, quizzes, attempts
+│   │   ├── certificates/     completion certificates, public verification, revocation
+│   │   ├── discussions/      course and lesson discussions, replies, accepted answers
 │   │   ├── notifications/    in-app notifications + Celery fan-out and reminders
 │   │   ├── analytics/        role-aware dashboards, per-course analytics
 │   │   └── ai/               LangGraph agents, LLM provider layer, offline engine, retrieval, jobs, tutor
@@ -127,7 +129,7 @@ More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ## Quality
 
 ```bash
-make test     # backend pytest (115 tests, ~95% coverage, real PostgreSQL) + frontend Vitest
+make test     # backend pytest (140 tests, ~95% coverage, real PostgreSQL) + frontend Vitest
 make lint     # ruff, ruff format, migration drift check, ESLint, TypeScript
 make e2e      # Playwright journeys for learner, instructor and admin against a running stack
 ```
