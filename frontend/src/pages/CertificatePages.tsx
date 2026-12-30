@@ -122,10 +122,12 @@ export function CertificatePage() {
         {error && !missing && <ErrorState error={error} onRetry={() => void refetch()} />}
         {data?.is_valid && (
           <>
-            <p className="flex items-center gap-2 font-bold text-tick">
+            <p className="flex items-center gap-2 font-bold text-tick print:hidden">
               <BadgeCheck className="size-5 shrink-0" aria-hidden /> This certificate is genuine and valid.
             </p>
             <CertificateSheet certificate={data} />
+            {/* A printed copy can outlive a revocation, so it points at the live check instead. */}
+            <p className="hidden text-sm text-muted print:block">Check that this certificate is still valid: {window.location.href}</p>
           </>
         )}
         {data && !data.is_valid && (
