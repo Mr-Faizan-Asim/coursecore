@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import {
+  Award,
   Bell,
   BookOpen,
   ClipboardCheck,
@@ -31,6 +32,7 @@ const NAV: NavItem[] = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/courses", label: "Courses", icon: BookOpen },
   { to: "/tutor", label: "Tutor", icon: MessagesSquare },
+  { to: "/certificates", label: "Certificates", icon: Award, roles: ["student"] },
   { to: "/grading", label: "Grading", icon: ClipboardCheck, roles: ["instructor", "admin"] },
   { to: "/ai-studio", label: "AI Studio", icon: Sparkles, roles: ["instructor", "admin"] },
   { to: "/users", label: "People", icon: Users, roles: ["admin"] },

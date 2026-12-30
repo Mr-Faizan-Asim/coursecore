@@ -1,8 +1,9 @@
-import { Archive, Pencil, Send } from "lucide-react";
+import { Archive, Award, Pencil, Send } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 
+import { useMyCertificates } from "../../api/certificates";
 import { useCourse, useCourseStatus, useEnroll } from "../../api/courses";
 import { CourseFacts } from "../../components/courses/CourseRow";
 import { TutorChat } from "../../components/ai/TutorChat";
@@ -32,6 +33,8 @@ function EnrollmentPanel({ course }: { course: CourseDetail }) {
   const [confirmLeave, setConfirmLeave] = useState(false);
   const enrolled = course.enrollment_status === "active" || course.enrollment_status === "completed";
   const next = nextLesson(course);
+  const { data: certificates } = useMyCertificates(enrolled && !course.can_manage);
+  const certificate = certificates?.find((c) => c.course === course.slug && c.is_valid);
 
   if (course.can_manage) return null;
   if (!enrolled) {
@@ -70,6 +73,11 @@ function EnrollmentPanel({ course }: { course: CourseDetail }) {
           </ButtonLink>
           {course.progress !== 100 && <p className="text-sm text-muted">Next up: {next.title}</p>}
         </div>
+      )}
+      {certificate && (
+        <ButtonLink to={`/certificates/${certificate.code}`} variant="secondary" icon={<Award className="size-4" />}>
+          View certificate
+        </ButtonLink>
       )}
       <button type="button" className="self-start text-sm text-muted hover:text-redpen" onClick={() => setConfirmLeave(true)}>
         Leave this course

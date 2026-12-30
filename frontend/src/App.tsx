@@ -16,6 +16,8 @@ const QuizPage = lazy(() => import("./pages/QuizPage").then((m) => ({ default: m
 const CourseEditorPage = lazy(() => import("./pages/CourseEditorPage").then((m) => ({ default: m.CourseEditorPage })));
 const GradingPage = lazy(() => import("./pages/GradingPage").then((m) => ({ default: m.GradingPage })));
 const AIStudioPage = lazy(() => import("./pages/AIStudioPage").then((m) => ({ default: m.AIStudioPage })));
+const CertificatesPage = lazy(() => import("./pages/CertificatePages").then((m) => ({ default: m.CertificatesPage })));
+const CertificatePage = lazy(() => import("./pages/CertificatePages").then((m) => ({ default: m.CertificatePage })));
 const TutorPage = lazy(() => import("./pages/OtherPages").then((m) => ({ default: m.TutorPage })));
 const NotificationsPage = lazy(() => import("./pages/OtherPages").then((m) => ({ default: m.NotificationsPage })));
 const UsersPage = lazy(() => import("./pages/OtherPages").then((m) => ({ default: m.UsersPage })));
@@ -27,6 +29,7 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/certificates/:code" element={<CertificatePage />} />
         <Route element={<RequireAuth />}>
           <Route element={<AppShell />}>
             <Route index element={<DashboardPage />} />
@@ -35,6 +38,7 @@ export default function App() {
             <Route path="courses/:slug/lessons/:lessonId" element={<LessonPage />} />
             <Route path="courses/:slug/quizzes/:quizId" element={<QuizPage />} />
             <Route path="tutor" element={<TutorPage />} />
+            <Route path="certificates" element={<CertificatesPage />} />
             <Route path="notifications" element={<NotificationsPage />} />
             <Route path="profile" element={<ProfilePage />} />
             <Route element={<RequireRole roles={["instructor", "admin"]} />}>

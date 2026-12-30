@@ -117,6 +117,23 @@ export interface Enrollment {
   last_accessed_at: string | null;
 }
 
+export interface PublicCertificate {
+  code: string;
+  course_title: string;
+  learner_name: string;
+  instructor_name: string;
+  lesson_count: number;
+  total_minutes: number;
+  issued_at: string;
+  is_valid: boolean;
+  revoked_at: string | null;
+}
+
+export interface Certificate extends PublicCertificate {
+  course: string | null;
+  revoked_reason: string;
+}
+
 export interface Announcement {
   id: number;
   course: string;

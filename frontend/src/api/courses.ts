@@ -105,6 +105,7 @@ function useInvalidateCourse(slug?: string) {
     qc.invalidateQueries({ queryKey: courseKeys.all });
     qc.invalidateQueries({ queryKey: ["my-learning"] });
     qc.invalidateQueries({ queryKey: ["overview"] });
+    qc.invalidateQueries({ queryKey: ["certificates"] });
     if (slug) qc.invalidateQueries({ queryKey: courseKeys.detail(slug) });
   };
 }
