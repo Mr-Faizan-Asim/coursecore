@@ -70,18 +70,23 @@ def _require_enrollment(user, lesson: Lesson) -> Enrollment:
 
 
 def recompute_progress(enrollment: Enrollment) -> Enrollment:
+    from apps.certificates.services import issue_certificate
+
     total = Lesson.objects.filter(module__course_id=enrollment.course_id).count()
     done = enrollment.lesson_progress.filter(lesson__module__course_id=enrollment.course_id).count()
     progress = round(done * 100 / total, 1) if total else 0.0
     enrollment.progress = min(progress, 100.0)
 
-    if total and done >= total and enrollment.status == Enrollment.Status.ACTIVE:
+    finished = total > 0 and done >= total and enrollment.status == Enrollment.Status.ACTIVE
+    if finished:
         enrollment.status = Enrollment.Status.COMPLETED
         enrollment.completed_at = timezone.now()
     elif done < total and enrollment.status == Enrollment.Status.COMPLETED:
         enrollment.status = Enrollment.Status.ACTIVE
         enrollment.completed_at = None
     enrollment.save(update_fields=["progress", "status", "completed_at", "updated_at"])
+    if finished:
+        issue_certificate(enrollment)
     return enrollment
 
 

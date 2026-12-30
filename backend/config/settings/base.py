@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "apps.notifications",
     "apps.analytics",
     "apps.ai",
+    "apps.certificates",
 ]
 
 MIDDLEWARE = [

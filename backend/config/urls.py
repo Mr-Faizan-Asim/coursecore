@@ -10,6 +10,7 @@ api_patterns = [
     path("auth/", include("apps.accounts.urls")),
     path("", include("apps.courses.urls")),
     path("", include("apps.assessments.urls")),
+    path("", include("apps.certificates.urls")),
     path("notifications/", include("apps.notifications.urls")),
     path("analytics/", include("apps.analytics.urls")),
     path("ai/", include("apps.ai.urls")),
