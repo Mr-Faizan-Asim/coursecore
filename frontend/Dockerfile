@@ -13,7 +13,7 @@ ARG VITE_SHOW_DEMO_ACCOUNTS=true
 ENV VITE_SHOW_DEMO_ACCOUNTS=${VITE_SHOW_DEMO_ACCOUNTS}
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine AS runtime
+FROM nginxinc/nginx-unprivileged:1.31-alpine AS runtime
 LABEL org.opencontainers.image.title="coursecore-frontend" \
       org.opencontainers.image.licenses="MIT"
 
