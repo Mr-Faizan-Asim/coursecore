@@ -68,7 +68,12 @@ kubectl -n coursecore rollout status deploy/coursecore-backend
 
 ## Option C: GitHub Actions CD
 
-Tagging `vX.Y.Z` publishes images to GHCR and, when `KUBE_CONFIG` and `K8S_SECRETS_ENV` secrets exist, applies the production overlay with that tag and waits for rollouts. See [HANDOFF.md](../HANDOFF.md).
+Tagging `vX.Y.Z` publishes images to GHCR and, when `KUBE_CONFIG` and `K8S_SECRETS_ENV` secrets exist, applies the production overlay with that tag and waits for rollouts.
+
+Add both under a GitHub environment named `production`:
+
+- `KUBE_CONFIG`: base64 of a kubeconfig that can apply to the cluster (`base64 -w0 ~/.kube/config`)
+- `K8S_SECRETS_ENV`: the full contents of `k8s/overlays/production/secrets.env` (see `secrets.env.example`)
 
 ## Operations
 

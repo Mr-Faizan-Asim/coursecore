@@ -1,5 +1,8 @@
 # CourseCore
 
+[![CI](https://github.com/Mr-Faizan-Asim/coursecore/actions/workflows/ci.yml/badge.svg)](https://github.com/Mr-Faizan-Asim/coursecore/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A full-stack **course management platform** with **LangGraph AI agents**: Django REST API, React frontend, PostgreSQL, Redis and Celery, shipped with Docker, GitHub Actions CI/CD and Kubernetes manifests.
 
 Instructors build courses (by hand or from an AI-drafted outline), run assignments and quizzes, and grade with an AI assistant. Learners work through lessons, track progress and ask a course tutor that answers from the course's own material, with the source lessons cited.
@@ -37,6 +40,7 @@ The agents run on **OpenAI** or **Anthropic** when you set an API key. Without a
 ## Quick start (Docker)
 
 ```bash
+git clone https://github.com/Mr-Faizan-Asim/coursecore.git && cd coursecore
 cp .env.example .env          # defaults work for a local demo
 docker compose up -d --build  # or: make up
 open http://localhost:8080
@@ -99,8 +103,7 @@ coursecore/
 ├── docs/                     architecture, API, AI agents, deployment
 ├── docker-compose.yml        production-like stack
 ├── docker-compose.dev.yml    hot-reload overrides
-├── Makefile                  `make help`
-└── HANDOFF.md                checklist for pushing to GitHub and deploying
+└── Makefile                  `make help`
 ```
 
 ## Architecture
