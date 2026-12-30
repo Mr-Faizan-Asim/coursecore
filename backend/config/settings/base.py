@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "apps.analytics",
     "apps.ai",
     "apps.certificates",
+    "apps.discussions",
 ]
 
 MIDDLEWARE = [

@@ -12,6 +12,7 @@ class Notification(TimeStampedModel):
         DUE_SOON = "due_soon", "Assignment due soon"
         AI_JOB = "ai_job", "AI job finished"
         CERTIFICATE = "certificate", "Certificate issued"
+        DISCUSSION = "discussion", "Discussion activity"
         SYSTEM = "system", "System"
 
     user = models.ForeignKey(
