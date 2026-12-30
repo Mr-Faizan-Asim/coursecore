@@ -12,6 +12,7 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 // Heavier, role-specific screens are code-split.
 const CourseDetailPage = lazy(() => import("./pages/course/CourseDetailPage").then((m) => ({ default: m.CourseDetailPage })));
 const LessonPage = lazy(() => import("./pages/LessonPage").then((m) => ({ default: m.LessonPage })));
+const DiscussionPage = lazy(() => import("./pages/DiscussionPage").then((m) => ({ default: m.DiscussionPage })));
 const QuizPage = lazy(() => import("./pages/QuizPage").then((m) => ({ default: m.QuizPage })));
 const CourseEditorPage = lazy(() => import("./pages/CourseEditorPage").then((m) => ({ default: m.CourseEditorPage })));
 const GradingPage = lazy(() => import("./pages/GradingPage").then((m) => ({ default: m.GradingPage })));
@@ -37,6 +38,7 @@ export default function App() {
             <Route path="courses/:slug" element={<CourseDetailPage />} />
             <Route path="courses/:slug/lessons/:lessonId" element={<LessonPage />} />
             <Route path="courses/:slug/quizzes/:quizId" element={<QuizPage />} />
+            <Route path="courses/:slug/discussions/:discussionId" element={<DiscussionPage />} />
             <Route path="tutor" element={<TutorPage />} />
             <Route path="certificates" element={<CertificatesPage />} />
             <Route path="notifications" element={<NotificationsPage />} />

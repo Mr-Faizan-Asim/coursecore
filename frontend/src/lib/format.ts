@@ -46,6 +46,11 @@ export function initials(name: string): string {
   return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
 }
 
+/** Accounts can be deleted while their posts stay. */
+export function authorName(author: { full_name: string } | null): string {
+  return author?.full_name ?? "Former member";
+}
+
 export function pluralize(count: number, singular: string, plural = `${singular}s`): string {
   return `${count} ${count === 1 ? singular : plural}`;
 }

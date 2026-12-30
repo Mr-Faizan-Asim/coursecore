@@ -99,7 +99,7 @@ export function NotificationsPage() {
       {error && <ErrorState error={error} />}
       {data && data.results.length === 0 && (
         <EmptyState title={unreadOnly ? "No unread notifications" : "No notifications yet"}>
-          Announcements, grades, deadlines and finished AI runs show up here.
+          Announcements, replies, grades, certificates, deadlines and finished AI runs show up here.
         </EmptyState>
       )}
       {data && data.results.length > 0 && (

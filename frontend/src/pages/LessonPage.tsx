@@ -5,12 +5,36 @@ import { Link, useParams } from "react-router-dom";
 import { toast } from "sonner";
 
 import { useCourse, useLesson, useToggleLesson } from "../api/courses";
+import { useDiscussions } from "../api/discussions";
+import { DiscussionComposer, DiscussionList } from "../components/discussions/Discussions";
 import { Button, ButtonLink } from "../components/ui/Button";
 import { ErrorState, ProgressStroke } from "../components/ui/Feedback";
-import { Markdown } from "../components/ui/Layout";
+import { Dialog, Markdown } from "../components/ui/Layout";
 import { PageSpinner } from "../components/ui/Spinner";
 import { errorMessage } from "../lib/api";
 import { formatMinutes } from "../lib/format";
+
+function LessonQuestions({ slug, lessonId }: { slug: string; lessonId: number }) {
+  const [asking, setAsking] = useState(false);
+  const { data } = useDiscussions({ course: slug, lesson: lessonId });
+  return (
+    <section className="mt-12 flex max-w-[66ch] flex-col gap-4" aria-labelledby="lesson-questions">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="lesson-questions" className="text-xl font-semibold">
+          Questions about this lesson
+        </h2>
+        <Button variant="secondary" size="sm" onClick={() => setAsking(true)}>
+          Ask a question
+        </Button>
+      </div>
+      {data && data.results.length === 0 && <p className="text-muted">Nobody has asked anything here yet.</p>}
+      {data && data.results.length > 0 && <DiscussionList discussions={data.results} showLesson={false} />}
+      <Dialog open={asking} onClose={() => setAsking(false)} title="Ask a question">
+        <DiscussionComposer course={slug} lesson={lessonId} heading="About this lesson" onPosted={() => setAsking(false)} />
+      </Dialog>
+    </section>
+  );
+}
 
 export function LessonPage() {
   const { slug = "", lessonId } = useParams();
@@ -150,6 +174,7 @@ export function LessonPage() {
             )}
           </div>
         </footer>
+        {(learner || course?.can_manage) && <LessonQuestions key={lesson.id} slug={slug} lessonId={lesson.id} />}
       </article>
     </div>
   );

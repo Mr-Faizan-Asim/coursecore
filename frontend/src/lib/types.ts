@@ -134,6 +134,43 @@ export interface Certificate extends PublicCertificate {
   revoked_reason: string;
 }
 
+export interface DiscussionAuthor {
+  id: number;
+  full_name: string;
+  role: Role;
+}
+
+export interface Discussion {
+  id: number;
+  course: string;
+  lesson: number | null;
+  lesson_title: string | null;
+  author: DiscussionAuthor | null;
+  title: string;
+  body: string;
+  pinned: boolean;
+  locked: boolean;
+  reply_count: number;
+  is_answered: boolean;
+  last_activity_at: string;
+  created_at: string;
+}
+
+export interface DiscussionReply {
+  id: number;
+  discussion: number;
+  author: DiscussionAuthor | null;
+  body: string;
+  is_answer: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DiscussionDetail extends Discussion {
+  can_moderate: boolean;
+  replies: DiscussionReply[];
+}
+
 export interface Announcement {
   id: number;
   course: string;

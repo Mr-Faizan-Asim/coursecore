@@ -17,11 +17,12 @@ import type { CourseDetail } from "../../lib/types";
 import { AnalyticsTab } from "./AnalyticsTab";
 import { AnnouncementsTab } from "./AnnouncementsTab";
 import { AssignmentsTab } from "./AssignmentsTab";
+import { DiscussionsTab } from "./DiscussionsTab";
 import { LearnersTab } from "./LearnersTab";
 import { LessonsTab } from "./LessonsTab";
 import { QuizzesTab } from "./QuizzesTab";
 
-type Tab = "lessons" | "announcements" | "assignments" | "quizzes" | "tutor" | "learners" | "analytics";
+type Tab = "lessons" | "announcements" | "discussions" | "assignments" | "quizzes" | "tutor" | "learners" | "analytics";
 
 function nextLesson(course: CourseDetail) {
   const lessons = course.modules.flatMap((m) => m.lessons);
@@ -156,6 +157,7 @@ export function CourseDetailPage() {
   const tabs: { value: Tab; label: string }[] = [
     { value: "lessons", label: "Lessons" },
     { value: "announcements", label: "Announcements" },
+    ...(enrolled || course.can_manage ? [{ value: "discussions" as const, label: "Discussions" }] : []),
     { value: "assignments", label: "Assignments" },
     { value: "quizzes", label: "Quizzes" },
     ...(enrolled || course.can_manage ? [{ value: "tutor" as const, label: "Tutor" }] : []),
@@ -225,6 +227,7 @@ export function CourseDetailPage() {
 
       {tab === "lessons" && <LessonsTab course={course} />}
       {tab === "announcements" && <AnnouncementsTab course={course} />}
+      {tab === "discussions" && <DiscussionsTab course={course} />}
       {tab === "assignments" && <AssignmentsTab course={course} />}
       {tab === "quizzes" && <QuizzesTab course={course} />}
       {tab === "tutor" && <TutorChat courseSlug={course.slug} courseTitle={course.title} />}
